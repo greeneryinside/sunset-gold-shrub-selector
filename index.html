@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Filter and compare Sunset Gold Breath of Heaven with 17 related evergreen shrubs by USDA zone, size, water needs, foliage, bloom, container use and coastal tolerance.">
+  <title>Sunset Gold & Similar Evergreen Shrubs — Filterable Plant Selector</title>
+  <style>
+    :root {
+      --ink:#203126; --muted:#5e6b62; --paper:#fbfcf8; --card:#ffffff; --line:#dce5dc;
+      --gold:#d7a91d; --gold-soft:#fff5c9; --green:#2f6b48; --green-soft:#eaf5ed; --danger:#8a4b36;
+      --shadow:0 12px 32px rgba(28,50,34,.08); --radius:16px;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    a { color:var(--green); text-underline-offset:3px; }
+    a:hover { text-decoration-thickness:2px; }
+    .wrap { width:min(1400px,calc(100% - 32px)); margin:auto; }
+    header { background:linear-gradient(135deg,#233c2b 0%,#3e6a49 66%,#b18a16 100%); color:white; padding:54px 0 44px; }
+    header p { max-width:860px; margin:.7rem 0 0; color:#edf5ef; font-size:1.08rem; }
+    .eyebrow { text-transform:uppercase; letter-spacing:.12em; font-size:.78rem; font-weight:800; color:#ffe98e; }
+    h1 { margin:.35rem 0 0; max-width:1000px; font-size:clamp(2rem,5vw,4rem); line-height:1.05; letter-spacing:-.035em; }
+    h2 { margin:0 0 .7rem; font-size:clamp(1.45rem,2.5vw,2.1rem); letter-spacing:-.02em; }
+    h3 { margin:.2rem 0 .45rem; }
+    main { padding:28px 0 56px; }
+    .quick { display:grid; grid-template-columns:repeat(6,minmax(145px,1fr)); gap:12px; margin-top:-52px; position:relative; }
+    .stat { background:var(--card); border:1px solid rgba(255,255,255,.7); border-radius:var(--radius); box-shadow:var(--shadow); padding:17px; }
+    .stat strong { display:block; font-size:1.1rem; } .stat span { color:var(--muted); font-size:.88rem; }
+    .callout { margin:24px 0; padding:18px 20px; background:var(--gold-soft); border:1px solid #ead987; border-left:5px solid var(--gold); border-radius:12px; }
+    .callout b { color:#5f4b0a; }
+    .panel { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px; margin:22px 0; }
+    .controls { display:grid; grid-template-columns:2fr repeat(4,minmax(150px,1fr)) auto; gap:10px; align-items:end; }
+    label { display:block; font-size:.8rem; font-weight:750; color:var(--muted); margin:0 0 5px; }
+    input,select,button { width:100%; min-height:42px; border-radius:10px; border:1px solid #bdcabe; background:white; color:var(--ink); padding:9px 11px; font:inherit; }
+    button { width:auto; cursor:pointer; font-weight:750; background:var(--green); color:white; border-color:var(--green); }
+    button.secondary { background:white; color:var(--green); }
+    .results-line { display:flex; justify-content:space-between; gap:12px; align-items:center; margin:16px 0 8px; color:var(--muted); }
+    .table-wrap { overflow:auto; border:1px solid var(--line); border-radius:12px; }
+    table { border-collapse:separate; border-spacing:0; width:100%; min-width:1280px; font-size:.91rem; background:white; }
+    th,td { padding:11px 12px; border-bottom:1px solid var(--line); vertical-align:top; text-align:left; }
+    th { position:sticky; top:0; background:#eef4ef; color:#2d4835; font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; cursor:pointer; z-index:2; }
+    th:hover { background:#e3eee5; }
+    tbody tr:hover { background:#fbfdf9; }
+    tbody tr.featured { background:#fff9df; }
+    tbody tr.featured:hover { background:#fff4bf; }
+    .plant-name { font-weight:800; display:block; }
+    .botanical { color:var(--muted); font-style:italic; display:block; margin-top:2px; }
+    .badge { display:inline-block; border-radius:999px; padding:3px 8px; font-size:.73rem; font-weight:800; margin:3px 4px 0 0; background:var(--green-soft); color:var(--green); white-space:nowrap; }
+    .badge.gold { background:var(--gold-soft); color:#735a08; }
+    .legend { display:flex; gap:8px; flex-wrap:wrap; font-size:.85rem; color:var(--muted); }
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .mini-table { width:100%; min-width:0; } .mini-table th { position:static; cursor:default; }
+    details { border-top:1px solid var(--line); padding:13px 0; }
+    details:first-of-type { border-top:0; }
+    summary { cursor:pointer; font-weight:800; }
+    .source-note { color:var(--muted); font-size:.9rem; }
+    footer { color:var(--muted); padding:22px 0 42px; font-size:.88rem; }
+    .no-results { display:none; text-align:center; padding:32px; color:var(--muted); }
+    @media (max-width:1050px) { .quick { grid-template-columns:repeat(3,1fr); } .controls { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:700px) { .wrap { width:min(100% - 20px,1400px); } header { padding:38px 0 70px; } .quick { grid-template-columns:1fr 1fr; } .grid-2,.controls { grid-template-columns:1fr; } .results-line { align-items:flex-start; flex-direction:column; } .panel { padding:16px; } }
+    @media print { header { background:white; color:black; padding:20px 0; } header p,.eyebrow { color:#333; } .quick { margin-top:0; } .controls,button { display:none!important; } .panel,.stat { box-shadow:none; } .table-wrap { overflow:visible; } table { min-width:0; font-size:8pt; } th,td { padding:5px; } }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Landscape plant lookup</div>
+    <h1>Sunset Gold & Similar Evergreen Shrubs</h1>
+    <p>Filter 18 warm-climate and Mediterranean-style shrubs by hardiness zone, mature size, water use, foliage color, container performance and coastal tolerance.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="quick" aria-label="Sunset Gold quick reference">
+    <div class="stat"><strong>USDA 8–11</strong><span>Typical landscape range</span></div>
+    <div class="stat"><strong>2–4 ft tall</strong><span>Usually 4–6 ft wide</span></div>
+    <div class="stat"><strong>Sun / light shade</strong><span>More shade in intense inland heat</span></div>
+    <div class="stat"><strong>Low–moderate water</strong><span>Regular irrigation while establishing</span></div>
+    <div class="stat"><strong>Winter–spring bloom</strong><span>Small pink flowers</span></div>
+    <div class="stat"><strong>Drainage first</strong><span>Waterlogged soil is the main avoidable risk</span></div>
+  </section>
+
+  <aside class="callout"><b>Quick reference:</b> Choose <b>Sunset Gold</b> for the best combination of gold foliage, fine texture and a low spreading form. Choose <b>Santolina</b> for colder/drier sites, <b>Westringia or Grevillea</b> for strong coastal exposure, <b>Correa</b> for part shade and hummingbird flowers, or <b>Cousin Itt Acacia</b> for the softest architectural texture.</aside>
+
+  <section class="panel" aria-labelledby="selector-title">
+    <h2 id="selector-title">Plant selector</h2>
+    <div class="controls">
+      <div><label for="search">Search name, foliage, bloom or use</label><input id="search" type="search" placeholder="e.g., gold, coastal, container, blue flower"></div>
+      <div><label for="zone">My USDA zone</label><select id="zone"><option value="">Any zone</option></select></div>
+      <div><label for="height">Maximum mature height</label><select id="height"><option value="">Any height</option><option value="1.5">Up to 1.5 ft</option><option value="3">Up to 3 ft</option><option value="4">Up to 4 ft</option><option value="6">Up to 6 ft</option></select></div>
+      <div><label for="water">Water after establishment</label><select id="water"><option value="">Any</option><option value="1">Very low</option><option value="2">Low / low–moderate</option><option value="3">Moderate</option></select></div>
+      <div><label for="special">Priority</label><select id="special"><option value="">Any</option><option value="gold">Golden/multicolor foliage</option><option value="container">Good in containers</option><option value="coastal">Good–excellent coastal tolerance</option><option value="fine">Fine texture</option><option value="aromatic">Aromatic foliage</option></select></div>
+      <button id="reset" class="secondary" type="button">Reset</button>
+    </div>
+    <div class="results-line"><span id="count" aria-live="polite"></span><span>Click a column heading to sort.</span></div>
+    <div class="table-wrap">
+      <table id="plant-table">
+        <thead><tr>
+          <th data-key="common">Plant</th><th data-key="zoneMin">Zones</th><th data-key="heightMax">Mature size (H × W)</th>
+          <th data-key="light">Light</th><th data-key="waterRank">Water</th><th data-key="foliage">Foliage</th>
+          <th data-key="bloom">Bloom</th><th data-key="container">Container</th><th data-key="coastal">Coastal</th>
+          <th data-key="bestUse">Best uses / key distinction</th><th data-key="source">Reference</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <div id="no-results" class="no-results">No plants match all selected filters. Remove one filter or increase the allowed height.</div>
+    </div>
+    <p class="source-note">Ranges are typical mature landscape estimates, not guarantees. Local climate, pruning, soil and nursery stock can shift size and hardiness. The Sunset Gold profile was compiled from and expanded on this <a href="https://greeneryinside.com/sunset-gold-breath-of-heaven/">Sunset Gold Breath of Heaven care guide</a>, then cross-checked against nursery, botanical-garden and extension references linked in the table.</p>
+  </section>
+
+  <div class="grid-2">
+    <section class="panel">
+      <h2>Sunset Gold care card</h2>
+      <table class="mini-table">
+        <tbody>
+          <tr><th>Planting</th><td>Set slightly high in sandy or loamy, freely draining soil. Avoid low pockets that stay wet.</td></tr>
+          <tr><th>Water</th><td>Water regularly through the first growing season. After establishment, water deeply but less often; do not keep the root zone constantly wet.</td></tr>
+          <tr><th>Feeding</th><td>Use a light, balanced slow-release feed in spring. Excess nitrogen can produce loose growth.</td></tr>
+          <tr><th>Pruning</th><td>Lightly shape after the main flowering flush. Avoid cutting hard into old leafless wood.</td></tr>
+          <tr><th>Containers</th><td>Use a large pot with generous drainage holes and a fast-draining mix. Container plants need more frequent checks in hot weather.</td></tr>
+          <tr><th>Cold</th><td>Best in mild-winter climates. Brief temperatures around 20–25°F (about −7 to −4°C) may be tolerated by established plants, but duration, wind and wet soil increase injury.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>Troubleshooting lookup</h2>
+      <table class="mini-table">
+        <thead><tr><th>Symptom</th><th>Most likely checks</th><th>First response</th></tr></thead>
+        <tbody>
+          <tr><td>Yellowing plus wet soil</td><td>Poor drainage, overly frequent irrigation, root stress</td><td>Pause watering, verify drainage and inspect roots before fertilizing.</td></tr>
+          <tr><td>Brown tips after cold night</td><td>Frost or drying wind</td><td>Wait for new growth before pruning; protect during the next freeze.</td></tr>
+          <tr><td>Sparse or floppy growth</td><td>Too much shade, high nitrogen, no shaping</td><td>Increase light where practical and lightly prune after flowering.</td></tr>
+          <tr><td>Fine stippling or webbing</td><td>Spider mites, especially in hot dry conditions</td><td>Rinse foliage, improve plant vigor and confirm the pest before treatment.</td></tr>
+          <tr><td>Few flowers</td><td>Low light, pruning at the wrong time, excess fertilizer</td><td>Provide more sun and prune only after the main bloom period.</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>FAQ and data cautions</h2>
+    <details open><summary>Is ‘Sunset Gold’ the same as pink Breath of Heaven?</summary><p>No. ‘Sunset Gold’ is a compact golden-foliage selection commonly listed under <i>Coleonema pulchellum</i> (and in older references under related synonyms). The straight pink form is usually greener and larger.</p></details>
+    <details><summary>Why do sources disagree on flower color and exact size?</summary><p>Plant names and older synonyms are used inconsistently in horticultural trade. Climate and pruning also affect size. This page uses practical ranges and preserves direct reference links so readers can compare descriptions.</p></details>
+    <details><summary>Is golden foliage always a sign of stress?</summary><p>No—gold/chartreuse foliage is the defining feature of ‘Sunset Gold’. Concern is warranted when the normal color shifts to dull yellow-brown alongside wilting, wet soil, dieback or poor growth.</p></details>
+    <details><summary>Is Breath of Heaven safe for pets?</summary><p>Reliable species- and cultivar-specific toxicity data are limited and online claims conflict. This selector intentionally does not label any Coleonema as pet-safe. Ask a veterinarian or poison-control service about the exact botanical name before allowing chewing or ingestion.</p></details>
+    <details><summary>How should I use the coastal-tolerance field?</summary><p>“Excellent” indicates plants commonly used in exposed coastal landscapes; “Good” or “Moderate” still depends on wind intensity, direct salt spray, soil drainage and establishment irrigation.</p></details>
+  </section>
+</main>
+<footer class="wrap">Static reference page • No framework or build step • Data reviewed July 2026</footer>
+
+<script>
+const plants = [{"common": "Sunset Gold Breath of Heaven", "botanical": "Coleonema pulchellum ‘Sunset Gold’", "featured": true, "zoneMin": 8, "zoneMax": 11, "heightMin": 2, "heightMax": 4, "widthMin": 4, "widthMax": 6, "light": "Full sun to light shade", "water": "Low–moderate", "waterRank": 2, "bloom": "Pink", "season": "Winter–spring", "foliage": "Golden chartreuse", "texture": "Fine", "container": "Excellent", "coastal": "Excellent", "aromatic": "Yes", "bestUse": "Edging, slope, border, large container", "drainage": "Excellent drainage required", "note": "Best all-around match for year-round gold color and airy texture; protect from prolonged hard freezes.", "source": "https://www.monrovia.com/sunset-gold-breath-of-heaven.html"}, {"common": "Pink Breath of Heaven", "botanical": "Coleonema pulchellum", "featured": false, "zoneMin": 9, "zoneMax": 11, "heightMin": 4, "heightMax": 6, "widthMin": 4, "widthMax": 6, "light": "Full sun to part shade", "water": "Low–moderate", "waterRank": 2, "bloom": "Pink", "season": "Winter–spring; intermittent", "foliage": "Green", "texture": "Fine", "container": "Large container", "coastal": "Excellent", "aromatic": "Yes", "bestUse": "Informal hedge, screen, background shrub", "drainage": "Well-drained soil", "note": "Larger and greener than ‘Sunset Gold’; choose when screening matters more than foliage color.", "source": "https://www.smgrowers.com/products/plants/plantdisplay.asp?plant_id=420"}, {"common": "White Breath of Heaven", "botanical": "Coleonema album", "featured": false, "zoneMin": 9, "zoneMax": 11, "heightMin": 4, "heightMax": 5, "widthMin": 4, "widthMax": 5, "light": "Full sun to part shade", "water": "Low–moderate", "waterRank": 2, "bloom": "White", "season": "Winter–spring", "foliage": "Green", "texture": "Fine", "container": "Large container", "coastal": "Excellent", "aromatic": "Yes", "bestUse": "Informal hedge, white garden, coastal border", "drainage": "Well-drained soil", "note": "Closest white-flowered species comparison; similar wispy texture but a taller habit.", "source": "https://pza.sanbi.org/coleonema-album"}, {"common": "Morning Light Coast Rosemary", "botanical": "Westringia fruticosa ‘Morning Light’", "featured": false, "zoneMin": 9, "zoneMax": 10, "heightMin": 3, "heightMax": 4, "widthMin": 4, "widthMax": 5, "light": "Full sun to part shade", "water": "Low–moderate", "waterRank": 2, "bloom": "White", "season": "Mostly spring", "foliage": "Gray-green with cream edges", "texture": "Fine", "container": "Good", "coastal": "Excellent", "aromatic": "Mild", "bestUse": "Low hedge, coast, clipped mound, container", "drainage": "Adaptable; avoid waterlogging", "note": "A strong coastal substitute with pale variegation and better tolerance of wind and salt spray.", "source": "https://devilmountainnursery.com/westringia-fruticosa-morning-light/"}, {"common": "Carmine Bells Australian Fuchsia", "botanical": "Correa ‘Carmine Bells’", "featured": false, "zoneMin": 9, "zoneMax": 10, "heightMin": 2, "heightMax": 3, "widthMin": 4, "widthMax": 5, "light": "Full sun to part shade", "water": "Low", "waterRank": 2, "bloom": "Carmine pink", "season": "Late fall–spring", "foliage": "Green", "texture": "Medium-fine", "container": "Good", "coastal": "Good", "aromatic": "No", "bestUse": "Hummingbird border, dry shade edge, container", "drainage": "Good drainage; tolerates poor rocky soil", "note": "Similar low, spreading form; trades gold foliage for showier tubular flowers and part-shade tolerance.", "source": "https://www.monrovia.com/carmine-bells-australian-fuchsia-49160.html"}, {"common": "Coastal Gem Grevillea", "botanical": "Grevillea lanigera ‘Coastal Gem’", "featured": false, "zoneMin": 9, "zoneMax": 11, "heightMin": 1, "heightMax": 1, "widthMin": 4, "widthMax": 5, "light": "Full sun", "water": "Low", "waterRank": 2, "bloom": "Pink and cream", "season": "Winter–late spring", "foliage": "Gray-green", "texture": "Fine", "container": "Good", "coastal": "Excellent", "aromatic": "No", "bestUse": "Groundcover, slope, rock garden, spilling edge", "drainage": "Excellent drainage; low-phosphorus feeding", "note": "Much lower than ‘Sunset Gold’; excellent for broad, waterwise groundcover in warm coastal sites.", "source": "https://www.monrovia.com/coastal-gem-grevillea-09488.html"}, {"common": "Cousin Itt Acacia", "botanical": "Acacia cognata ‘Cousin Itt’", "featured": false, "zoneMin": 9, "zoneMax": 11, "heightMin": 2, "heightMax": 3, "widthMin": 4, "widthMax": 6, "light": "Full sun to part sun", "water": "Low", "waterRank": 2, "bloom": "Inconspicuous", "season": "Not grown for bloom", "foliage": "Blue-green to lime green", "texture": "Very fine", "container": "Excellent", "coastal": "Excellent", "aromatic": "No", "bestUse": "Focal mound, slope, large container, modern garden", "drainage": "Well-drained soil", "note": "Closest texture-first alternative; weeping foliage gives a softer, more architectural silhouette.", "source": "https://www.monrovia.com/cousin-itt-acacia.html"}, {"common": "Lavender Cotton", "botanical": "Santolina chamaecyparissus", "featured": false, "zoneMin": 7, "zoneMax": 9, "heightMin": 1, "heightMax": 1.5, "widthMin": 2, "widthMax": 3, "light": "Full sun", "water": "Very low", "waterRank": 1, "bloom": "Yellow", "season": "Summer", "foliage": "Silver-gray", "texture": "Fine", "container": "Excellent", "coastal": "Good", "aromatic": "Yes", "bestUse": "Edging, herb garden, knot garden, container", "drainage": "Sharp drainage; dislikes winter wet", "note": "Colder-zone, smaller substitute with aromatic fine foliage; silver rather than gold.", "source": "https://www.monrovia.com/lavender-cotton.html"}, {"common": "Green Lavender Cotton", "botanical": "Santolina virens", "featured": false, "zoneMin": 8, "zoneMax": 9, "heightMin": 1.5, "heightMax": 2, "widthMin": 2, "widthMax": 2.5, "light": "Full sun", "water": "Low", "waterRank": 2, "bloom": "Yellow", "season": "Summer", "foliage": "Bright green", "texture": "Fine", "container": "Excellent", "coastal": "Good", "aromatic": "Yes", "bestUse": "Low hedge, edging, herb garden, container", "drainage": "Sharp drainage", "note": "Compact green counterpart to lavender cotton; easy to shear into a neat low mound.", "source": "https://www.monrovia.com/green-lavender-cotton.html"}, {"common": "Hidcote Blue English Lavender", "botanical": "Lavandula angustifolia ‘Hidcote Blue’", "featured": false, "zoneMin": 5, "zoneMax": 9, "heightMin": 2, "heightMax": 3, "widthMin": 2, "widthMax": 3, "light": "Full sun", "water": "Low", "waterRank": 2, "bloom": "Deep violet-blue", "season": "Late spring–summer", "foliage": "Gray-green", "texture": "Fine", "container": "Excellent", "coastal": "Moderate", "aromatic": "Yes", "bestUse": "Pollinator edge, herb garden, low hedge, container", "drainage": "Excellent drainage; avoid humid, wet crowns", "note": "Best colder-zone aromatic comparison; narrower and more floral, with less winter color impact.", "source": "https://www.monrovia.com/hidcote-blue-english-lavender.html"}, {"common": "Purple Rock Rose", "botanical": "Cistus × purpureus", "featured": false, "zoneMin": 8, "zoneMax": 11, "heightMin": 4, "heightMax": 4, "widthMin": 4, "widthMax": 6, "light": "Full sun", "water": "Very low", "waterRank": 1, "bloom": "Purple-pink", "season": "Spring–early summer", "foliage": "Gray-green", "texture": "Medium", "container": "Large container", "coastal": "Good", "aromatic": "Yes", "bestUse": "Dry border, slope, informal screen", "drainage": "Excellent drainage; minimal summer irrigation", "note": "Tougher and showier in bloom, but coarser and taller than ‘Sunset Gold’.", "source": "https://www.monrovia.com/purple-rock-rose.html"}, {"common": "Magenta Rock Rose ‘Sunset’", "botanical": "Cistus × pulverulentus ‘Sunset’", "featured": false, "zoneMin": 8, "zoneMax": 11, "heightMin": 2, "heightMax": 3, "widthMin": 6, "widthMax": 8, "light": "Full sun", "water": "Very low", "waterRank": 1, "bloom": "Magenta", "season": "Spring–summer", "foliage": "Gray-green", "texture": "Medium", "container": "Not ideal", "coastal": "Good", "aromatic": "Yes", "bestUse": "Wide bank, erosion control, hot dry border", "drainage": "Excellent drainage", "note": "A broad, low dry-slope option; allow substantially more width than for ‘Sunset Gold’.", "source": "https://www.monrovia.com/magenta-rock-rose.html"}, {"common": "Azure Bush Germander", "botanical": "Teucrium fruticans ‘Azureum’", "featured": false, "zoneMin": 8, "zoneMax": 10, "heightMin": 4, "heightMax": 6, "widthMin": 4, "widthMax": 6, "light": "Full sun", "water": "Low", "waterRank": 2, "bloom": "Azure blue", "season": "Spring; intermittent", "foliage": "Silver-gray", "texture": "Medium-fine", "container": "Large container", "coastal": "Excellent", "aromatic": "Yes", "bestUse": "Dry hedge, pollinator border, coast, screen", "drainage": "Well-drained soil", "note": "Blue flowers and silver foliage create stronger contrast; much taller unless regularly clipped.", "source": "https://www.monrovia.com/azure-bush-germander.html"}, {"common": "Huntington Carpet Rosemary", "botanical": "Salvia rosmarinus ‘Huntington Carpet’", "featured": false, "zoneMin": 8, "zoneMax": 10, "heightMin": 1, "heightMax": 2, "widthMin": 6, "widthMax": 8, "light": "Full sun", "water": "Low", "waterRank": 2, "bloom": "Blue", "season": "Winter–spring; intermittent", "foliage": "Dark green", "texture": "Fine", "container": "Excellent", "coastal": "Excellent", "aromatic": "Yes", "bestUse": "Retaining wall, slope, culinary border, container", "drainage": "Excellent drainage", "note": "Edible, trailing alternative for walls and banks; considerably wider and lower.", "source": "https://www.monrovia.com/huntington-carpet-rosemary.html"}, {"common": "Compact Myrtle", "botanical": "Myrtus communis subsp. tarentina", "featured": false, "zoneMin": 8, "zoneMax": 10, "heightMin": 3, "heightMax": 5, "widthMin": 3, "widthMax": 5, "light": "Full sun to part shade", "water": "Low–moderate", "waterRank": 2, "bloom": "White", "season": "Summer", "foliage": "Dark green", "texture": "Fine", "container": "Excellent", "coastal": "Good", "aromatic": "Yes", "bestUse": "Clipped hedge, topiary, container, Mediterranean border", "drainage": "Moist but well-drained; sheltered in colder zones", "note": "More formal and clip-friendly; dark green foliage lacks ‘Sunset Gold’s’ luminous color.", "source": "https://www.rhs.org.uk/plants/11233/myrtus-communis-subsp-tarentina/details"}, {"common": "Rainbow Surprise Mirror Plant", "botanical": "Coprosma ‘Rainbow Surprise’", "featured": false, "zoneMin": 9, "zoneMax": 10, "heightMin": 4, "heightMax": 5, "widthMin": 4, "widthMax": 5, "light": "Full sun to part sun", "water": "Moderate", "waterRank": 3, "bloom": "Inconspicuous", "season": "Not grown for bloom", "foliage": "Green, cream, gold and pink", "texture": "Medium", "container": "Excellent", "coastal": "Excellent", "aromatic": "No", "bestUse": "Color accent, low hedge, container, coastal garden", "drainage": "Well-drained soil", "note": "Best glossy multicolor foliage option; needs more water and frost protection than ‘Sunset Gold’.", "source": "https://www.monrovia.com/rainbow-surprise-mirror-plant.html"}, {"common": "Sundance Mexican Orange Blossom", "botanical": "Choisya ternata ‘Sundance’", "featured": false, "zoneMin": 7, "zoneMax": 10, "heightMin": 5, "heightMax": 6, "widthMin": 5, "widthMax": 6, "light": "Full sun to part sun", "water": "Moderate", "waterRank": 3, "bloom": "White", "season": "Spring; possible rebloom", "foliage": "Golden yellow", "texture": "Medium", "container": "Large container", "coastal": "Moderate", "aromatic": "Yes", "bestUse": "Golden backdrop, fragrant hedge, mixed border", "drainage": "Moist but well-drained soil", "note": "A colder-hardy golden shrub with fragrant flowers, but substantially larger and less drought-adapted.", "source": "https://www.monrovia.com/sundance-mexican-orange-blossom.html"}, {"common": "Wheeler’s Dwarf Japanese Pittosporum", "botanical": "Pittosporum tobira ‘Wheeler’s Dwarf’", "featured": false, "zoneMin": 8, "zoneMax": 11, "heightMin": 2, "heightMax": 3, "widthMin": 4, "widthMax": 5, "light": "Full sun to part sun", "water": "Moderate", "waterRank": 3, "bloom": "Creamy white", "season": "Spring", "foliage": "Dark green", "texture": "Medium", "container": "Excellent", "coastal": "Excellent", "aromatic": "Flowers", "bestUse": "Foundation mound, low hedge, container, coast", "drainage": "Adaptable; water regularly to establish", "note": "Dense and salt-tolerant with a similar footprint; offers a more formal, broadleaf look.", "source": "https://hgic.clemson.edu/factsheet/pittosporum/"}];
+const tbody = document.querySelector('#plant-table tbody');
+const count = document.querySelector('#count');
+const noResults = document.querySelector('#no-results');
+const filters = { search:document.querySelector('#search'), zone:document.querySelector('#zone'), height:document.querySelector('#height'), water:document.querySelector('#water'), special:document.querySelector('#special') };
+let sortKey='featured', sortDirection=-1;
+for (let z=5; z<=11; z++) filters.zone.insertAdjacentHTML('beforeend', `<option value="${z}">Zone ${z}</option>`);
+function esc(value) { return String(value).replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c])); }
+function matches(p) {
+  const q=filters.search.value.trim().toLowerCase();
+  const hay=Object.values(p).join(' ').toLowerCase();
+  const zone=Number(filters.zone.value||0), height=Number(filters.height.value||0), water=Number(filters.water.value||0), special=filters.special.value;
+  if(q && !hay.includes(q)) return false;
+  if(zone && !(p.zoneMin<=zone && p.zoneMax>=zone)) return false;
+  if(height && p.heightMax>height) return false;
+  if(water && p.waterRank>water) return false;
+  if(special==='gold' && !/(gold|yellow|lime|chartreuse|multicolor)/i.test(p.foliage)) return false;
+  if(special==='container' && !/(excellent|good)/i.test(p.container)) return false;
+  if(special==='coastal' && !/(excellent|good)/i.test(p.coastal)) return false;
+  if(special==='fine' && !/fine/i.test(p.texture)) return false;
+  if(special==='aromatic' && !/(yes|mild|flowers)/i.test(p.aromatic)) return false;
+  return true;
+}
+function sortValue(p,key) { if(key==='featured') return p.featured?1:0; return p[key] ?? ''; }
+function render() {
+  const visible=plants.filter(matches).sort((a,b)=>{
+    const av=sortValue(a,sortKey), bv=sortValue(b,sortKey);
+    if(typeof av==='number' && typeof bv==='number') return (av-bv)*sortDirection;
+    return String(av).localeCompare(String(bv))*sortDirection;
+  });
+  tbody.innerHTML=visible.map(p=>`<tr class="${p.featured?'featured':''}">
+    <td><span class="plant-name">${esc(p.common)}</span><span class="botanical">${esc(p.botanical)}</span>${p.featured?'<span class="badge gold">FOCUS PLANT</span>':''}<span class="badge">${esc(p.texture)} texture</span></td>
+    <td>${p.zoneMin}–${p.zoneMax}</td><td>${p.heightMin}–${p.heightMax} × ${p.widthMin}–${p.widthMax} ft</td>
+    <td>${esc(p.light)}</td><td>${esc(p.water)}</td><td>${esc(p.foliage)}</td>
+    <td>${esc(p.bloom)}<br><small>${esc(p.season)}</small></td><td>${esc(p.container)}</td><td>${esc(p.coastal)}</td>
+    <td><strong>${esc(p.bestUse)}</strong><br><small>${esc(p.note)}</small></td>
+    <td><a href="${esc(p.source)}" rel="noopener">Plant profile</a></td>
+  </tr>`).join('');
+  count.textContent=`${visible.length} of ${plants.length} plants shown`;
+  noResults.style.display=visible.length?'none':'block';
+}
+Object.values(filters).forEach(el=>el.addEventListener('input',render));
+document.querySelector('#reset').addEventListener('click',()=>{ Object.values(filters).forEach(el=>el.value=''); sortKey='featured'; sortDirection=-1; render(); });
+document.querySelectorAll('th[data-key]').forEach(th=>th.addEventListener('click',()=>{ const key=th.dataset.key; if(sortKey===key) sortDirection*=-1; else {sortKey=key; sortDirection=1;} render(); }));
+render();
+</script>
+</body>
+</html>
